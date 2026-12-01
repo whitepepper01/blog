@@ -204,6 +204,12 @@ We know from our Active Directory knowledge that `NTDS` can hold hashes for acco
 
 There's a tool with `nxc` we can use to dump that NTDS.dit (that's the name of the database file).  This is done over `SMB`.
 
+The command looks something like this.
+
+```
+nxc smb $target -u 'user' -p 'password' --ntds
+```
+
 ![ntds dump](martiniad-22-ntds-dump.png)
 
 And now we have our hashes!
