@@ -1,6 +1,6 @@
 ---
 title: "Hunter (HackSmarter)"
-date: 2026-12-04T13:20:00-08:00
+date: 2026-12-04T13:15:00-08:00
 draft: false
 tags: ["hacksmarter", "web", "osint", "username-enumeration", "caido", "oscp", "writeup"]
 categories: ["Writeups"]
