@@ -197,3 +197,23 @@ h1, h2, h3, .entry-header h2, .post-title { font-family: var(--wp-pixel); line-h
 .post-content .lntd:last-child { width: 100%; }
 .post-content pre code { display: block; min-width: max-content; font-size: 13px; line-height: 1.5; }
 @media (max-width: 680px) { .home-info .wp-handle { font-size: 18px; } }
+
+/* ---------- Italics + cover image caption: make them stand out ---------- */
+/* Colors are fixed (not theme vars) because the post boxes stay near-black in both dark and light mode. */
+.post-content em,
+.post-content i {
+  color: #ffc857;          /* warm amber, easy to spot against the gray text and green accents */
+  font-weight: 600;
+}
+.entry-cover figcaption {
+  color: #5ad7ff;          /* light cyan for the text under the cover image */
+  font-size: 14px;
+}
+.entry-cover figcaption a {
+  color: #5ad7ff;
+  text-decoration: underline dashed;
+  text-underline-offset: 0.25rem;
+}
+.entry-cover figcaption a:hover {
+  color: #fff;
+}
