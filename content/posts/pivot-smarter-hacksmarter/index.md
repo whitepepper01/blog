@@ -13,8 +13,6 @@ TocOpen: false
 summary: "A HackSmarter pivoting box. We have creds for a web server but can't reach port 80 from our attack machine, so we use the Windows Server as a pivot point with Sliver to get to the web login."
 ---
 
-![pivot-01-sliver.png](pivot-01-sliver.png)
-
 Today's box will be about `Pivoting`, hence the name!
 
 Our objective:
@@ -146,6 +144,8 @@ I am under the assumption our windows host must be configured in some fashion to
 
 Let's use `Sliver`. This is great practice for C2 frameworks!
 
+## Using Sliver
+
 ![pivot-01-sliver.png](pivot-01-sliver.png)
 
 Before this we started it with ...
@@ -196,6 +196,8 @@ So we want to see the IP and the port that we cannot access via our own machine.
 ```
 portfwd add --remote 10.1.110.183:80
 ```
+
+## Accessing the web server
 
 ![pivot-13-portfwd.png](pivot-13-portfwd.png)
 
