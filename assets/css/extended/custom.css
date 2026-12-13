@@ -217,3 +217,112 @@ h1, h2, h3, .entry-header h2, .post-title { font-family: var(--wp-pixel); line-h
 .entry-cover figcaption a:hover {
   color: #fff;
 }
+
+/* Option: Ice Blue */
+/* ---------- Readability: brighter text on the near-black terminal boxes ---------- */
+/* The boxes stay near-black in BOTH dark and light mode, so these colors are fixed
+   (not theme variables). PaperMod's light-mode variables are dark text, which made
+   light mode nearly unreadable on the dark boxes. */
+:root {
+  --wp-title: #ffffff;     /* post/card titles: crisp white */
+  --wp-text: #c6eaff;      /* body prose, lists: soft off-white with a faint green tint */
+  --wp-text-2: #9cd4f7;    /* card excerpts, sidebar text, hero blurb */
+  --wp-meta: #78b4db;      /* dates, word counts, breadcrumbs, footer */
+}
+
+/* Titles: white */
+.post-entry .entry-header h2,
+.first-entry .entry-header h1,
+.first-entry .entry-header h2,
+.post-title,
+.page-header h1,
+.archive-entry-title,
+.archive-year-header,
+.archive-month-header,
+.archive-header-link,
+.wp-recent a,
+.wp-recent .wp-rtitle,
+.paginav a span:not(.title) {
+  color: var(--wp-title);
+}
+
+/* Body prose */
+.post-content,
+.post-content p,
+.post-content li,
+.post-content td,
+.post-content strong,
+.post-content b,
+.post-content blockquote,
+.toc a {
+  color: var(--wp-text);
+}
+.post-content strong,
+.post-content b { color: #ffffff; }
+
+/* Card excerpts + sidebar / hero secondary text */
+.entry-content,
+.post-entry .entry-content,
+.home-info .entry-content,
+.wp-kv,
+.wp-motd,
+.wp-term-line {
+  color: var(--wp-text-2);
+}
+
+/* Dates / metadata */
+.entry-footer,
+.post-meta,
+.post-meta a,
+.breadcrumbs,
+.breadcrumbs a,
+.archive-meta,
+.archive-count,
+.paginav .title,
+.post-tags a,
+.footer,
+.footer a,
+.top-link {
+  color: var(--wp-meta);
+}
+.wp-date { color: var(--wp-meta); opacity: 1; }
+
+/* Header menu + theme toggle: light in both modes */
+#menu a,
+#menu .active,
+#theme-toggle {
+  color: var(--wp-text);
+}
+
+/* Light mode: tag chips and inline code sit on light-gray backgrounds, keep their dark text */
+:root[data-theme="light"] .terms-tags a,
+:root[data-theme="light"] .terms-tags sup {
+  color: #1e1e1e;
+}
+:root[data-theme="light"] .post-content :not(pre) > code {
+  color: #1f1f1f;
+}
+
+/* ---------- Readability upgrade: solid dark boxes (waves never bleed through) ---------- */
+.post-single,
+.post-entry {
+  background: #070c0f;
+}
+
+/* ---------- Option B: Ice Blue + Clean Sans-Serif Post Prose ---------- */
+/* Only reading prose + card excerpts switch to sans; pixel titles, sidebar, nav, and code stay as-is. */
+.post-content p,
+.post-content li,
+.post-content td,
+.post-content blockquote,
+.entry-content,
+.entry-content p,
+.post-entry .entry-content,
+.post-entry .entry-content p {
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 18px;
+  line-height: 1.78;
+}
+.post-content p { margin-bottom: 1.25em; }
+/* keep inline code monospace inside the sans prose */
+.post-content code, .post-content pre, .post-content kbd { font-family: var(--wp-mono); }
