@@ -374,3 +374,13 @@ h1, h2, h3, .entry-header h2, .post-title { font-family: var(--wp-pixel); line-h
   color: #000; background: var(--wp-accent); border-style: solid; outline: none;
 }
 .wp-project-count { font-family: var(--wp-mono); font-size: 13px; color: var(--wp-meta); min-width: 48px; text-align: center; }
+
+/* ---------- Homepage / list cards: picture + title + date + tags only ---------- */
+.post-entry .entry-content { display: none; }
+@media (min-width: 681px) {
+  .post-entry:has(.entry-cover) { grid-template-rows: 1fr auto auto auto 1fr; }
+  .post-entry .entry-cover  { grid-row: 1 / -1; }
+  .post-entry .entry-header { grid-row: 2; }
+  .post-entry .entry-footer { grid-row: 3; }
+  .post-entry .wp-tags      { grid-row: 4; }
+}
