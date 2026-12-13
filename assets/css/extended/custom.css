@@ -326,3 +326,51 @@ h1, h2, h3, .entry-header h2, .post-title { font-family: var(--wp-pixel); line-h
 .post-content p { margin-bottom: 1.25em; }
 /* keep inline code monospace inside the sans prose */
 .post-content code, .post-content pre, .post-content kbd { font-family: var(--wp-mono); }
+
+/* ---------- Sidebar: [ links ] box (replaces [ whoami ]) ---------- */
+.wp-linklist { list-style: none; margin: 0; padding: 0; font-size: 13px; line-height: 1.5; }
+.wp-linklist li { margin: 0 0 6px; padding: 0; }
+.wp-linklist li:last-child { margin-bottom: 0; }
+.wp-linklist a { color: var(--wp-accent); }
+.wp-linklist a:hover { color: #fff; background: var(--wp-green-dim); }
+
+/* ---------- Sidebar: scroll with the page so the whole sidebar is always reachable ---------- */
+/* It used to be position: sticky. With 8 recent posts the sidebar is taller than a laptop
+   viewport, so the bottom (or, once scrolled, the top) was cut off. */
+.wp-side { position: static; }
+
+/* ---------- Home hero: blurb removed, terminal extended down into its spot ---------- */
+.home-info.wp-hero .wp-term { padding-bottom: 98px; }
+/* ---------- Projects page: one project at a time with < > arrows ---------- */
+.wp-projects-intro { margin-bottom: 6px; }
+.wp-projects-intro p { margin-bottom: .6em; }
+.wp-project { display: none; }
+.wp-project.is-active { display: block; }
+.wp-project-title {
+  font-family: var(--wp-pixel); font-size: 14px; line-height: 1.7;
+  color: var(--wp-title);
+  margin: 18px 0 14px; padding-bottom: 6px;
+  border-bottom: 1px dashed var(--wp-line-dim);
+}
+.wp-project-title::before { content: "> "; color: var(--wp-red); }
+/* smaller project pictures: about 60% of the old full-width size, centered */
+.wp-project-body img {
+  display: block;
+  width: auto; height: auto;
+  max-width: min(100%, 540px);
+  max-height: 380px;
+  margin: 10px auto 18px;
+}
+.wp-project-nav { display: flex; align-items: center; justify-content: center; gap: 18px; }
+.wp-project-nav-top { margin: 14px 0 4px; }
+.wp-project-nav-bottom { margin-top: 22px; padding-top: 16px; border-top: 1px dashed var(--wp-line-dim); }
+.wp-project-arrow {
+  font-family: var(--wp-mono); font-size: 22px; line-height: 1;
+  min-width: 46px; padding: 6px 12px 8px;
+  color: var(--wp-accent); background: #000;
+  border: 1px dashed var(--wp-line); border-radius: 0; cursor: pointer;
+}
+.wp-project-arrow:hover, .wp-project-arrow:focus-visible {
+  color: #000; background: var(--wp-accent); border-style: solid; outline: none;
+}
+.wp-project-count { font-family: var(--wp-mono); font-size: 13px; color: var(--wp-meta); min-width: 48px; text-align: center; }

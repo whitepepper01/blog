@@ -1,0 +1,92 @@
+{{- /* Projects page: one project at a time, with < > arrows.
+       Each project is a "## Heading" section in content/projects/index.md.
+       To add a project, just add another "## Project Name" section at the bottom of that file. */ -}}
+{{- define "main" }}
+
+<article class="post-single wp-projects-page">
+  <header class="post-header">
+    {{ partial "breadcrumbs.html" . }}
+    <h1 class="post-title entry-hint-parent">{{ .Title }}</h1>
+  </header>
+
+  {{- $raw := replace .RawContent "\r\n" "\n" -}}
+  {{- $parts := split $raw "\n## " -}}
+  {{- $intro := index $parts 0 -}}
+  {{- if hasPrefix (trim $raw " \n\t") "## " -}}
+    {{- $intro = "" -}}
+    {{- $parts = split (strings.TrimPrefix "## " (trim $raw " \n\t")) "\n## " -}}
+  {{- else -}}
+    {{- $parts = after 1 $parts -}}
+  {{- end -}}
+
+  {{- with trim $intro " \n\t" }}
+  <div class="post-content wp-projects-intro">{{ . | $.RenderString }}</div>
+  {{- end }}
+
+  {{- $n := len $parts }}
+  {{- if gt $n 1 }}
+  <nav class="wp-project-nav wp-project-nav-top" aria-label="Project navigation">
+    <button type="button" class="wp-project-arrow" id="wp-project-prev" aria-label="Previous project" title="Previous project">&lt;</button>
+    <span class="wp-project-count" aria-live="polite">1 / {{ $n }}</span>
+    <button type="button" class="wp-project-arrow" id="wp-project-next" aria-label="Next project" title="Next project">&gt;</button>
+  </nav>
+  {{- end }}
+
+  <div class="wp-projects" id="wp-projects">
+    {{- range $i, $chunk := $parts }}
+      {{- $lines := split $chunk "\n" -}}
+      {{- $title := trim (index $lines 0) " \t#\r" -}}
+      {{- $body := delimit (after 1 $lines) "\n" -}}
+      {{- $id := anchorize $title -}}
+    <section class="wp-project{{ if eq $i 0 }} is-active{{ end }}" id="{{ $id }}" data-project="{{ $i }}" aria-label="{{ $title | plainify }}">
+      <h2 class="wp-project-title">{{ $title | markdownify }}</h2>
+      <div class="post-content wp-project-body">{{ $body | $.RenderString }}</div>
+    </section>
+    {{- end }}
+  </div>
+
+  {{- if gt $n 1 }}
+  <nav class="wp-project-nav wp-project-nav-bottom" aria-label="Project navigation">
+    <button type="button" class="wp-project-arrow" data-dir="-1" aria-label="Previous project" title="Previous project">&lt;</button>
+    <span class="wp-project-count" aria-live="polite">1 / {{ $n }}</span>
+    <button type="button" class="wp-project-arrow" data-dir="1" aria-label="Next project" title="Next project">&gt;</button>
+  </nav>
+  {{- end }}
+</article>
+
+{{- if gt $n 1 }}
+<script>
+(function () {
+  var items = Array.prototype.slice.call(document.querySelectorAll('#wp-projects .wp-project'));
+  var cur = 0;
+  function show(i, toTop) {
+    cur = (i + items.length) % items.length;
+    items.forEach(function (el, k) { el.classList.toggle('is-active', k === cur); });
+    document.querySelectorAll('.wp-project-count').forEach(function (c) { c.textContent = (cur + 1) + ' / ' + items.length; });
+    if (toTop) window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+  function fromHash() {
+    var h = decodeURIComponent(location.hash.slice(1));
+    var k = items.findIndex(function (el) { return el.id === h; });
+    show(k >= 0 ? k : 0, false);
+    if (k > 0) window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+  document.getElementById('wp-project-prev').addEventListener('click', function () { show(cur - 1, false); });
+  document.getElementById('wp-project-next').addEventListener('click', function () { show(cur + 1, false); });
+  document.querySelectorAll('.wp-project-nav-bottom .wp-project-arrow').forEach(function (btn) {
+    btn.addEventListener('click', function () { show(cur + Number(btn.dataset.dir), true); });
+  });
+  document.addEventListener('keydown', function (e) {
+    var t = e.target;
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
+    if (e.key === 'ArrowLeft') { show(cur - 1, false); }
+    else if (e.key === 'ArrowRight') { show(cur + 1, false); }
+  });
+  window.addEventListener('hashchange', fromHash);
+  fromHash();
+})();
+</script>
+{{- end }}
+
+{{- end }}
