@@ -163,6 +163,12 @@ If you click this button here, you can actually go into a mode where you can see
 
 ![](embedded-22.png)
 
+This is the payload I tried to see tommy's ssh key, which I assumed was available due to ssh being on the box
+
+```
+<img src="file:///home/tommy/.ssh/id_rsa">
+```
+
 When I tried to include an image source with a file, all I got was image error.
 
 ![](embedded-23.png)
