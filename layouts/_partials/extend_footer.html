@@ -71,3 +71,86 @@
       minSpeed:70, maxSpeed:260, minPause:250, maxPause:4000, shortChance:0.5, shortLen:160 });
 })();
 </script>
+
+{{- /* Click any post image (or the post cover) to open it bigger. Click again or press Esc to close. */}}
+<div id="wp-lightbox" hidden role="dialog" aria-modal="true" aria-label="Enlarged image"><img alt=""></div>
+<script>
+(function () {
+  var box = document.getElementById('wp-lightbox');
+  if (!box) return;
+  var big = box.querySelector('img');
+  var opener = null;
+
+  function imgs() {
+    return Array.prototype.slice.call(document.querySelectorAll('.post-content img, .post-single .entry-cover > img'));
+  }
+  function setup() {
+    imgs().forEach(function (im) {
+      if (im.closest('a') || im.dataset.wpZoom) return;
+      im.dataset.wpZoom = '1';
+      im.setAttribute('tabindex', '0');
+      im.setAttribute('role', 'button');
+      im.setAttribute('title', 'Click to enlarge');
+    });
+  }
+  function target(e) {
+    var im = e.target.closest && e.target.closest('img');
+    if (!im || !im.dataset.wpZoom || im.closest('a')) return null;
+    return im;
+  }
+  function fullSrc(im) {
+    /* covers use srcset with smaller copies; the src attribute is the original file */
+    var s = im.getAttribute('src') || im.currentSrc || im.src;
+    try { return new URL(s, location.href).href; } catch (err) { return s; }
+  }
+  function open(im) {
+    opener = im;
+    big.alt = im.alt || '';
+    box.classList.remove('wp-lb-full');
+    box.hidden = false;
+    document.documentElement.classList.add('wp-lb-open');
+    big.onload = function () {
+      var pad = 32;
+      var natW = big.naturalWidth, natH = big.naturalHeight;
+      var fit = Math.min(1, (box.clientWidth - pad) / natW, (box.clientHeight - pad) / natH);
+      var shown = im.getBoundingClientRect();
+      /* full size only when fitting it on screen would not make it noticeably bigger than in the post (e.g. phones) */
+      var useFull = (natW > box.clientWidth - pad || natH > box.clientHeight - pad) && natW * fit < shown.width * 1.25;
+      box.classList.toggle('wp-lb-full', useFull);
+      if (useFull) {
+        box.scrollTop = 0;
+        box.scrollLeft = Math.max(0, (natW + pad - box.clientWidth) / 2);
+      }
+    };
+    big.src = fullSrc(im);
+    box.focus();
+  }
+  function close() {
+    if (box.hidden) return;
+    box.hidden = true;
+    box.classList.remove('wp-lb-full');
+    document.documentElement.classList.remove('wp-lb-open');
+    big.removeAttribute('src');
+    if (opener) opener.focus({ preventScroll: true });
+    opener = null;
+  }
+  box.setAttribute('tabindex', '-1');
+
+  document.addEventListener('click', function (e) {
+    if (!box.hidden) { close(); return; }
+    var im = target(e);
+    if (im) { e.preventDefault(); open(im); }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (!box.hidden) {
+      if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') { e.preventDefault(); close(); }
+      return;
+    }
+    if (e.key === 'Enter' || e.key === ' ') {
+      var im = target(e);
+      if (im) { e.preventDefault(); open(im); }
+    }
+  });
+  setup();
+})();
+</script>
