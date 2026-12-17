@@ -1,5 +1,5 @@
 ---
-title: "A learning lesson - Wordplay"
+title: "A learning opportunity - Wordplay"
 date: 2026-12-16T18:30:00-08:00
 draft: false
 tags: ["hacksmarter", "linux", "wordpress", "nfs", "writeup"]
