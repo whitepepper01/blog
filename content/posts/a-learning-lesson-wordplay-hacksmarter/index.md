@@ -4,12 +4,13 @@ date: 2026-12-16T18:30:00-08:00
 draft: false
 tags: ["hacksmarter", "linux", "wordpress", "nfs", "writeup"]
 categories: ["Writeups"]
-# cover: none placed yet
+cover:
+  image: "wordplay-01.png"
+  relative: true
+  alt: "The Wired WordPress page on the Wordplay box"
 ShowToc: true
 TocOpen: false
 ---
-![](wordplay-01.png)
-
 Started off with `tmux new -s Wordplay`
 
 Added our IP to `/etc/hosts`.
