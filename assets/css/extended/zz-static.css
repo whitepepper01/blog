@@ -437,3 +437,152 @@ body.ws-static::after,
   line-height: 1.78 !important;
   margin-bottom: 1.15em !important;
 }
+
+/* ===== Option 3: Mono Titles + Clean 18.5px Sans Body ===== */
+.ws-static,
+.ws-static body {
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  font-size: 18.5px !important;
+  line-height: 1.75 !important;
+}
+
+.ws-static .ws-bare-brand,
+.ws-static .ws-bare-nav,
+.ws-static .ws-post-title,
+.ws-static .page-header h1,
+.ws-static .post-title,
+.ws-static .post-content h1,
+.ws-static .post-content h2,
+.ws-static .post-content h3,
+.ws-static .wp-project-title {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
+}
+
+.ws-static .ws-post-title {
+  font-size: 16.5px !important;
+  line-height: 1.45 !important;
+  color: #eef1f4 !important;
+}
+.ws-static .ws-post-link:hover .ws-post-title {
+  color: var(--ws-link) !important;
+}
+
+.ws-static .page-header h1,
+.ws-static .post-title {
+  font-size: 26px !important;
+  line-height: 1.3 !important;
+  color: #f3f5f7 !important;
+  margin-bottom: 10px !important;
+}
+
+.ws-static .post-content,
+.ws-static .post-content p,
+.ws-static .post-content li {
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  font-size: 18.5px !important;
+  line-height: 1.78 !important;
+  color: #dce0e6 !important;
+}
+
+/* ===== Kill ALL legacy green borders, black boxes, and + corner pseudo-elements ===== */
+.ws-static .page-header,
+.ws-static .terms-tags,
+.ws-static .post-single,
+.ws-static .post-entry,
+.ws-static .archive-year,
+.ws-static .archive-month,
+.ws-static .archive-entry,
+.ws-static .paginav,
+.ws-static #searchbox,
+.ws-static #searchResults,
+.ws-static #searchResults li {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+.ws-static .page-header::before,
+.ws-static .page-header::after,
+.ws-static .terms-tags::before,
+.ws-static .terms-tags::after,
+.ws-static .post-single::before,
+.ws-static .post-single::after,
+.ws-static .post-entry::before,
+.ws-static .post-entry::after,
+.ws-static .archive-year::before,
+.ws-static .archive-year::after,
+.ws-static .paginav::before,
+.ws-static .paginav::after,
+.ws-static #searchbox::before,
+.ws-static #searchbox::after {
+  content: none !important;
+  display: none !important;
+}
+
+/* Clean Search input & results */
+.ws-static #searchInput {
+  background: #25282e !important;
+  color: #f0f2f5 !important;
+  border: 1px solid #383d47 !important;
+  border-radius: 4px !important;
+  padding: 12px 16px !important;
+  font-size: 17px !important;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+  outline: none !important;
+}
+.ws-static #searchInput:focus {
+  border-color: var(--ws-link) !important;
+}
+.ws-static #searchResults li {
+  padding: 12px 0 !important;
+  border-bottom: 1px solid #2c3038 !important;
+}
+
+/* Clean Tags pills */
+.ws-static .terms-tags {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 10px !important;
+  margin-top: 16px !important;
+}
+.ws-static .terms-tags li {
+  margin: 0 !important;
+}
+.ws-static .terms-tags a,
+.ws-static .post-tags a {
+  background: #25282e !important;
+  color: #dce0e6 !important;
+  border: 1px solid #343942 !important;
+  border-radius: 4px !important;
+  padding: 6px 12px !important;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace !important;
+  font-size: 14px !important;
+  text-decoration: none !important;
+}
+.ws-static .terms-tags a:hover,
+.ws-static .post-tags a:hover {
+  border-color: var(--ws-link) !important;
+  color: var(--ws-link) !important;
+}
+
+/* Clean Projects lists: indented, no bullet dots */
+.ws-static .wp-project-body ul {
+  list-style: none !important;
+  padding-left: 1.5em !important;
+  margin: 0.6em 0 1.2em !important;
+}
+.ws-static .wp-project-body li {
+  margin-bottom: 0.5em !important;
+}
+.ws-static .wp-project-body li::marker {
+  content: none !important;
+}
+
+/* Clean Prev/Next post nav */
+.ws-static .paginav {
+  border-top: 1px solid #2e3239 !important;
+  padding-top: 18px !important;
+  margin-top: 36px !important;
+}
