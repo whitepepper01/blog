@@ -1,22 +1,22 @@
 <header class="ws-bare-header">
   <div class="ws-bare-top">
-    <a class="ws-bare-brand" href="{{ "" | absLangURL }}"><img class="ws-rabbit" src="{{ "images/rabbit-8bit.png" | relURL }}" alt="" width="24" height="24">{{ site.Title }}</a>
+    <a class="ws-bare-brand" href="{{ "" | relURL }}"><img class="ws-rabbit" src="{{ "images/rabbit-8bit.png" | relURL }}" alt="" width="24" height="24">{{ site.Title }}</a>
     <span class="ws-bare-tagline">Write-ups, music, anything in between.</span>
   </div>
   <nav class="ws-bare-nav" aria-label="Main navigation">
     {{- $links := slice
-      (dict "name" "posts" "url" ("/posts/" | relURL))
-      (dict "name" "projects" "url" ("/projects/" | relURL))
-      (dict "name" "tags" "url" ("/tags/" | relURL))
-      (dict "name" "archive" "url" ("/archives/" | relURL))
-      (dict "name" "search" "url" ("/search/" | relURL))
-      (dict "name" "about" "url" ("/about/" | relURL))
+      (dict "name" "posts" "url" ("posts/" | relURL))
+      (dict "name" "projects" "url" ("projects/" | relURL))
+      (dict "name" "tags" "url" ("tags/" | relURL))
+      (dict "name" "archive" "url" ("archives/" | relURL))
+      (dict "name" "search" "url" ("search/" | relURL))
+      (dict "name" "about" "url" ("about/" | relURL))
       (dict "name" "github" "url" "https://github.com/whitepepper01" "ext" true)
-      (dict "name" "rss" "url" ("/index.xml" | relURL))
-    -}}
-    {{- range $i, $item := $links -}}
-      {{- if $i }} <span class="ws-sep">·</span> {{ end -}}
-      <a href="{{ $item.url }}"{{ if $item.ext }} target="_blank" rel="noopener"{{ end }}>{{ $item.name }}</a>
-    {{- end -}}
+      (dict "name" "rss" "url" ("index.xml" | relURL))
+    }}
+    {{- range $i, $l := $links }}
+      {{- if $i }} <span class="ws-sep">&middot;</span> {{ end -}}
+      <a href="{{ $l.url }}"{{ if $l.ext }} target="_blank" rel="noopener"{{ end }}>{{ $l.name }}</a>
+    {{- end }}
   </nav>
 </header>

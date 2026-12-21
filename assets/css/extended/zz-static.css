@@ -405,3 +405,35 @@ body.ws-static::after,
   border-style: dashed !important;
   opacity: 0.35 !important;
 }
+
+/* Extra breathing room across header, post list, and content */
+.ws-static .ws-bare-header,
+.ws-static .wp-layout,
+.ws-static .wp-shell,
+.ws-static .wp-container,
+.ws-static .main {
+  max-width: 860px !important;
+}
+.ws-static .ws-bare-header {
+  padding: 44px 28px 26px !important;
+  margin-bottom: 28px !important;
+}
+.ws-static .ws-bare-nav {
+  margin-top: 14px !important;
+  gap: 8px 12px !important;
+}
+.ws-static .main {
+  padding: 12px 28px 84px !important;
+}
+.ws-static .ws-post-list li {
+  padding: 16px 0 !important;
+  gap: 24px !important;
+}
+.ws-static .ws-post-link {
+  gap: 14px !important;
+}
+.ws-static .post-content p,
+.ws-static .post-content li {
+  line-height: 1.78 !important;
+  margin-bottom: 1.15em !important;
+}
