@@ -1,4 +1,5 @@
 ---
+hideMeta: true
 title: "About"
 url: "/about/"
 summary: "About this blog and me"

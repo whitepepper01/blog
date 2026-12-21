@@ -4,18 +4,20 @@
     <span class="ws-bare-tagline">Write-ups, music, anything in between.</span>
   </div>
   <nav class="ws-bare-nav" aria-label="Main navigation">
+    {{- $cur := .RelPermalink }}
     {{- $links := slice
-      (dict "name" "posts" "url" ("posts/" | relURL))
-      (dict "name" "projects" "url" ("projects/" | relURL))
-      (dict "name" "archive" "url" ("archives/" | relURL))
-      (dict "name" "search" "url" ("search/" | relURL))
-      (dict "name" "about" "url" ("about/" | relURL))
+      (dict "name" "posts" "url" ("posts/" | relURL) "match" "/posts/")
+      (dict "name" "projects" "url" ("projects/" | relURL) "match" "/projects/")
+      (dict "name" "archive" "url" ("archives/" | relURL) "match" "/archives/")
+      (dict "name" "search" "url" ("search/" | relURL) "match" "/search/")
+      (dict "name" "about" "url" ("about/" | relURL) "match" "/about/")
       (dict "name" "github" "url" "https://github.com/whitepepper01" "ext" true)
       (dict "name" "rss" "url" ("index.xml" | relURL))
     }}
     {{- range $i, $l := $links }}
+      {{- $active := and (not $l.ext) $l.match (or (eq $cur $l.url) (and (eq $l.name "posts") (or $.IsHome (in $cur "/posts/")))) }}
       {{- if $i }} <span class="ws-sep">&middot;</span> {{ end -}}
-      <a href="{{ $l.url }}"{{ if $l.ext }} target="_blank" rel="noopener"{{ end }}>{{ $l.name }}</a>
+      <a href="{{ $l.url }}"{{ if $active }} class="is-active"{{ end }}{{ if $l.ext }} target="_blank" rel="noopener"{{ end }}>{{ $l.name }}</a>
     {{- end }}
   </nav>
 </header>

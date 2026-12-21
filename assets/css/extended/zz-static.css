@@ -114,12 +114,8 @@ a:hover {
   min-height: calc(100vh - 200px);
   box-sizing: border-box;
 }
-.main:has(.post-single) {
-  max-width: min(1440px, 94vw) !important;
-}
-.ws-bare-header:has(~ .wp-shell .post-single) {
-  max-width: min(1440px, 94vw) !important;
-}
+
+
 
 /* Page headers */
 .page-header {
@@ -562,4 +558,31 @@ a:hover {
 /* Ensure zero green accents anywhere */
 a:hover, .ws-bare-nav a:hover {
   color: #ffffff !important;
+}
+
+/* Uniform sleek width across EVERY page (zero header jumping) */
+.ws-bare-header,
+.main,
+.footer {
+  max-width: min(1120px, 94vw) !important;
+  box-sizing: border-box !important;
+}
+
+/* Active nav link highlight */
+.ws-bare-nav a.is-active {
+  color: #ffffff !important;
+  border-bottom: 1px solid #c8d2e0 !important;
+  padding-bottom: 2px !important;
+}
+
+/* Keep Search heading plain text like Projects, Archive, and About */
+.page-header h1 svg {
+  display: none !important;
+}
+
+/* Cap tall post cover screenshots so prose starts cleanly above the fold (still click-to-enlarge full size) */
+.entry-cover img {
+  max-height: 540px !important;
+  width: auto !important;
+  max-width: 100% !important;
 }

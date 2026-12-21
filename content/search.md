@@ -2,5 +2,5 @@
 title: "Search"
 layout: "search"
 summary: "Search this site"
-placeholder: "Search writeups, posts, tags…"
+placeholder: "Search writeups and posts..."
 ---
