@@ -3,6 +3,11 @@ title: "Goals for the next year - and beyond"
 date: 2026-12-21T11:00:00-08:00
 draft: false
 ShowToc: false
+cover:
+  image: "cover.png"
+  alt: "Text file icon"
+  relative: true
+  hiddenInSingle: true
 ---
 
 Hello!
