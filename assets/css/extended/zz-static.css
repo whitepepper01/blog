@@ -16,7 +16,7 @@
   --ws-text: #dce0e6;
   --ws-bright: #f2f4f7;
   --ws-muted: #939ba8;
-  --ws-link: #8fd1a8;
+  --ws-link: #c8d2e0;
   --ws-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   --ws-sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
@@ -115,10 +115,10 @@ a:hover {
   box-sizing: border-box;
 }
 .main:has(.post-single) {
-  max-width: min(1180px, 94vw) !important;
+  max-width: min(1440px, 94vw) !important;
 }
 .ws-bare-header:has(~ .wp-shell .post-single) {
-  max-width: min(1180px, 94vw) !important;
+  max-width: min(1440px, 94vw) !important;
 }
 
 /* Page headers */
@@ -552,4 +552,14 @@ a:hover {
 }
 .ws-archive-month-box .ws-archive-list li:last-child {
   border-bottom: none;
+}
+
+/* Remove tags and breadcrumb directory trail completely */
+.post-tags,
+.breadcrumbs {
+  display: none !important;
+}
+/* Ensure zero green accents anywhere */
+a:hover, .ws-bare-nav a:hover {
+  color: #ffffff !important;
 }

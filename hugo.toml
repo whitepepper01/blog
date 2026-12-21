@@ -1,3 +1,4 @@
+disableKinds = ["taxonomy", "term"]
 baseURL = "https://whitepepper01.github.io/blog/"
 locale = "en-us"
 title = "whitepepper01 // security & life"
@@ -36,12 +37,7 @@ pygmentsUseClasses = true
     name = "Projects"
     url = "/projects/"
     weight = 15
-  [[menu.main]]
-    identifier = "tags"
-    name = "Tags"
-    url = "/tags/"
-    weight = 20
-  [[menu.main]]
+[[menu.main]]
     identifier = "archive"
     name = "Archive"
     url = "/archives/"
@@ -71,7 +67,7 @@ pygmentsUseClasses = true
   ShowReadingTime = true
   ShowShareButtons = false
   ShowPostNavLinks = true
-  ShowBreadCrumbs = true
+  ShowBreadCrumbs = false
   ShowCodeCopyButtons = true
   ShowToc = true
   TocOpen = false
