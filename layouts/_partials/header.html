@@ -1,7 +1,6 @@
 <header class="ws-bare-header">
   <div class="ws-bare-top">
     <a class="ws-bare-brand" href="{{ "" | relURL }}"><img class="ws-rabbit" src="{{ "images/rabbit-8bit.png" | relURL }}" alt="" width="24" height="24">{{ site.Title }}</a>
-    <span class="ws-bare-tagline">Write-ups, music, anything in between.</span>
   </div>
   <nav class="ws-bare-nav" aria-label="Main navigation">
     {{- $cur := .RelPermalink }}
@@ -15,7 +14,7 @@
       (dict "name" "rss" "url" ("index.xml" | relURL))
     }}
     {{- range $i, $l := $links }}
-      {{- $active := and (not $l.ext) $l.match (or (eq $cur $l.url) (and (eq $l.name "posts") (or $.IsHome (in $cur "/posts/")))) }}
+      {{- $active := and (not $l.ext) $l.match (or (eq $cur $l.url) (and (eq $l.name "posts") (in $cur "/posts/"))) }}
       {{- if $i }} <span class="ws-sep">&middot;</span> {{ end -}}
       <a href="{{ $l.url }}"{{ if $active }} class="is-active"{{ end }}{{ if $l.ext }} target="_blank" rel="noopener"{{ end }}>{{ $l.name }}</a>
     {{- end }}

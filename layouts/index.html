@@ -1,0 +1,13 @@
+{{- define "main" }}
+<section class="ws-hub">
+  <p class="ws-hub-intro">Cybersecurity, music, fitness - one day at a time.</p>
+  <ul class="ws-hub-list">
+    <li><a href="{{ "posts/" | relURL }}"><span>posts/</span><span class="ws-hub-arrow" aria-hidden="true">&rarr;</span></a></li>
+    <li><a href="{{ "projects/" | relURL }}"><span>projects/</span><span class="ws-hub-arrow" aria-hidden="true">&rarr;</span></a></li>
+    <li><a href="{{ "archives/" | relURL }}"><span>archive/</span><span class="ws-hub-arrow" aria-hidden="true">&rarr;</span></a></li>
+    <li><a href="{{ "search/" | relURL }}"><span>search/</span><span class="ws-hub-arrow" aria-hidden="true">&rarr;</span></a></li>
+    <li><a href="{{ "about/" | relURL }}"><span>about/</span><span class="ws-hub-arrow" aria-hidden="true">&rarr;</span></a></li>
+    <li><a href="https://github.com/whitepepper01" target="_blank" rel="noopener"><span>github</span><span class="ws-hub-arrow" aria-hidden="true">&#8599;</span></a></li>
+  </ul>
+</section>
+{{- end }}

@@ -1,7 +1,7 @@
 disableKinds = ["taxonomy", "term"]
 baseURL = "https://whitepepper01.github.io/blog/"
 locale = "en-us"
-title = "whitepepper01 // security & life"
+title = "Andrew Shaw · whitepepper01"
 theme = "PaperMod"
 
 # Pretty, project-path-safe URLs
