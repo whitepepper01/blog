@@ -1,5 +1,5 @@
 ---
-title: "A learning opportunity - Messenger (HackSmarter)"
+title: "Messenger (HackSmarter) (Learning)"
 date: 2026-12-19T20:20:00-08:00
 draft: false
 tags: ["hacksmarter", "active-directory", "windows", "messenger", "writeup"]

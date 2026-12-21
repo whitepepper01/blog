@@ -1,5 +1,5 @@
 ---
-title: "A learning opportunity - Kiosk (HackSmarter)"
+title: "Kiosk (HackSmarter) (Learning)"
 date: 2026-12-18T16:08:00-08:00
 draft: false
 tags: ["hacksmarter", "windows", "linux", "web", "kiosk", "writeup"]

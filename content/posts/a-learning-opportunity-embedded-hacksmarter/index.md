@@ -1,5 +1,5 @@
 ---
-title: "A learning opportunity - Embedded (HackSmarter)"
+title: "Embedded (HackSmarter) (Learning)"
 date: 2026-12-13T20:50:00-08:00
 draft: false
 tags: ["hacksmarter", "web", "xss", "mfa", "api", "linux", "writeup"]

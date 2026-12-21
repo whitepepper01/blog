@@ -3,32 +3,23 @@
 {{- end -}}
 
 <!DOCTYPE html>
-{{- $theme := site.Params.defaultTheme | default "auto" }}
-{{- if eq $theme "dark" }}
 <html lang="{{ site.Language }}" dir="{{ .Language.LanguageDirection | default "auto" }}" data-theme="dark">
-{{- else if eq $theme "light" }}
-<html lang="{{ site.Language }}" dir="{{ .Language.LanguageDirection | default "auto" }}" data-theme="light">
-{{- else }}
-<html lang="{{ site.Language }}" dir="{{ .Language.LanguageDirection | default "auto" }}" data-theme="auto">
-{{- end }}
-
 <head>
     {{- partial "head.html" . }}
 </head>
 
 {{- if (or (ne .Kind `page` ) (eq .Layout `archives`) (eq .Layout `search`)) }}
-<body class="list" id="top">
+<body class="list ws-static" id="top">
 {{- else }}
-<body id="top">
+<body class="ws-static" id="top">
 {{- end }}
-    {{ partialCached "header.html" . .Page -}}
-    <div class="wp-shell">
-    {{- partial "wp_sidebar.html" . }}
+    {{ partial "header.html" . -}}
+    <div class="wp-shell ws-shell">
     <main class="main">
         {{- block "main" . }}{{ end }}
     </main>
     </div>
-    {{ partialCached "footer.html" . .Layout .Kind (.Param "hideFooter") (.Param "ShowCodeCopyButtons") -}}
+    {{ partial "footer.html" . -}}
 </body>
 
 </html>

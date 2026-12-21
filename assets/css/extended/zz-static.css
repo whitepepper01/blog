@@ -1,0 +1,407 @@
+/* Barebones retro static theme */
+:root {
+  --ws-bg: #1e2024;
+  --ws-surface: #25282d;
+  --ws-border: #353941;
+  --ws-text: #e6e5e0;
+  --ws-muted: #9aa0a8;
+  --ws-accent: #8fd1a8;
+  --ws-accent-hover: #bce8cc;
+  --ws-mono: ui-monospace, "Cascadia Mono", "Consolas", "SFMono-Regular", Menlo, monospace;
+  --ws-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+html, body, body.ws-static, body.dark {
+  background: var(--ws-bg) !important;
+  background-image: none !important;
+  color: var(--ws-text) !important;
+  font-family: var(--ws-sans) !important;
+  font-size: 17px !important;
+  line-height: 1.65 !important;
+  animation: none !important;
+}
+
+body.ws-static::before,
+body.ws-static::after,
+.ws-static .wp-ocean,
+.ws-static .wp-sidebar,
+.ws-static .home-info,
+.ws-static .top-link {
+  display: none !important;
+}
+
+/* Single centered column */
+.ws-static .ws-bare-header,
+.ws-static main.main,
+.ws-static footer.footer {
+  max-width: 780px !important;
+  width: 100% !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding-left: 24px !important;
+  padding-right: 24px !important;
+  box-sizing: border-box !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Barebones header */
+.ws-bare-header {
+  padding-top: 36px !important;
+  padding-bottom: 18px !important;
+  border-bottom: 1px solid var(--ws-border) !important;
+  margin-bottom: 28px !important;
+}
+
+.ws-bare-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.ws-bare-brand {
+  font-family: var(--ws-mono) !important;
+  font-size: 20px !important;
+  font-weight: 700 !important;
+  color: var(--ws-text) !important;
+  text-decoration: none !important;
+  text-shadow: none !important;
+  letter-spacing: -0.01em;
+}
+
+.ws-bare-brand:hover {
+  color: var(--ws-accent) !important;
+}
+
+.ws-bare-tagline {
+  font-family: var(--ws-mono) !important;
+  font-size: 13.5px !important;
+  color: var(--ws-muted) !important;
+}
+
+.ws-bare-nav {
+  font-family: var(--ws-mono) !important;
+  font-size: 14px !important;
+  line-height: 1.8;
+}
+
+.ws-bare-nav a {
+  color: var(--ws-accent) !important;
+  text-decoration: none !important;
+}
+
+.ws-bare-nav a::before,
+.ws-bare-nav a::after {
+  content: none !important;
+}
+
+.ws-bare-nav a:hover {
+  color: var(--ws-accent-hover) !important;
+  text-decoration: underline !important;
+}
+
+.ws-bare-nav .ws-sep {
+  color: var(--ws-border) !important;
+  margin: 0 4px;
+  user-select: none;
+}
+
+/* Barebones post list */
+.ws-post-list {
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.ws-post-row {
+  display: flex;
+  align-items: baseline;
+  gap: 20px;
+  padding: 10px 0 !important;
+  border-bottom: 1px solid #2a2d33 !important;
+}
+
+.ws-post-row:last-child {
+  border-bottom: none !important;
+}
+
+.ws-post-date {
+  font-family: var(--ws-mono) !important;
+  font-size: 14px !important;
+  color: var(--ws-muted) !important;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.ws-post-link {
+  font-family: var(--ws-sans) !important;
+  font-size: 17px !important;
+  font-weight: 500 !important;
+  color: var(--ws-text) !important;
+  text-decoration: none !important;
+}
+
+.ws-post-link:hover {
+  color: var(--ws-accent) !important;
+  text-decoration: underline !important;
+}
+
+/* Single post & content pages */
+.ws-static .post-single,
+.ws-static .post-content,
+.ws-static .page-header,
+.ws-static article {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+
+.ws-static h1, .ws-static h2, .ws-static h3, .ws-static h4 {
+  font-family: var(--ws-mono) !important;
+  color: var(--ws-text) !important;
+  text-shadow: none !important;
+  letter-spacing: -0.01em;
+}
+
+.ws-static h1::before, .ws-static h2::before, .ws-static h3::before,
+.ws-static .post-title::before {
+  content: none !important;
+}
+
+.ws-static .post-content a {
+  color: var(--ws-accent) !important;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Screenshots sit comfortably on soft charcoal */
+.ws-static .post-content img,
+.ws-static .entry-cover img {
+  border: 1px solid var(--ws-border) !important;
+  border-radius: 3px !important;
+  background: var(--ws-surface) !important;
+  image-rendering: auto !important;
+  box-shadow: none !important;
+}
+
+.ws-static pre, .ws-static code {
+  font-family: var(--ws-mono) !important;
+  background: var(--ws-surface) !important;
+  border-color: var(--ws-border) !important;
+  color: var(--ws-text) !important;
+}
+
+.ws-static .pagination a {
+  font-family: var(--ws-mono) !important;
+  font-size: 14px !important;
+  background: transparent !important;
+  border: 1px solid var(--ws-border) !important;
+  color: var(--ws-accent) !important;
+  border-radius: 3px !important;
+  padding: 4px 12px !important;
+}
+
+.ws-static footer.footer {
+  margin-top: 40px !important;
+  padding-top: 16px !important;
+  padding-bottom: 32px !important;
+  border-top: 1px solid var(--ws-border) !important;
+  font-family: var(--ws-mono) !important;
+  font-size: 12.5px !important;
+  color: var(--ws-muted) !important;
+  text-align: left !important;
+}
+
+@media (max-width: 600px) {
+  .ws-post-row {
+    flex-direction: column;
+    gap: 2px;
+  }
+}
+
+/* Override old 2-column sidebar grid and terminal box borders */
+.ws-static .wp-layout,
+.ws-static .wp-shell,
+.ws-static .wp-container,
+.ws-static .main {
+  display: block !important;
+  grid-template-columns: none !important;
+  max-width: 780px !important;
+  width: 100% !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+.ws-static .post-single::before,
+.ws-static .post-single::after,
+.ws-static article::before,
+.ws-static article::after {
+  content: none !important;
+  display: none !important;
+}
+
+.ws-static .post-single,
+.ws-static .post-content,
+.ws-static .post-content p,
+.ws-static .post-content li,
+.ws-static .post-meta,
+.ws-static .breadcrumbs,
+.ws-static .breadcrumbs a {
+  color: var(--ws-text) !important;
+  border: none !important;
+}
+
+.ws-static .post-meta,
+.ws-static .breadcrumbs,
+.ws-static .breadcrumbs a {
+  color: var(--ws-muted) !important;
+  font-family: var(--ws-mono) !important;
+  font-size: 13.5px !important;
+}
+
+.ws-static .toc {
+  background: var(--ws-surface) !important;
+  border: 1px solid var(--ws-border) !important;
+  border-radius: 3px !important;
+}
+
+/* Small rabbit icon in top-left header */
+.ws-static .ws-brand {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 9px !important;
+}
+.ws-static .ws-rabbit {
+  width: 24px !important;
+  height: 24px !important;
+  border-radius: 50% !important;
+  border: 1px solid var(--ws-border) !important;
+  image-rendering: pixelated !important;
+  object-fit: cover !important;
+  flex-shrink: 0 !important;
+}
+
+/* Remove legacy green frame borders on posts and pages */
+.ws-static .post-single,
+.ws-static .wp-box,
+.ws-static .wp-page,
+.ws-static article.post-single {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+/* Projects page styled to match barebones charcoal + sage theme (ASCII kept intact) */
+.ws-static .wp-project-title {
+  font-family: var(--ws-mono) !important;
+  font-size: 16px !important;
+  color: var(--ws-text) !important;
+  border-bottom: 1px solid var(--ws-border) !important;
+  padding-bottom: 8px !important;
+  margin-top: 20px !important;
+}
+.ws-static .wp-project-title::before {
+  content: none !important;
+}
+.ws-static .wp-project-arrow {
+  background: var(--ws-surface) !important;
+  color: var(--ws-link) !important;
+  border: 1px solid var(--ws-border) !important;
+  border-radius: 3px !important;
+  font-family: var(--ws-mono) !important;
+  transition: border-color .12s, background .12s !important;
+}
+.ws-static .wp-project-arrow:hover,
+.ws-static .wp-project-arrow:focus-visible {
+  background: var(--ws-border) !important;
+  color: #ffffff !important;
+  border-color: var(--ws-link) !important;
+}
+.ws-static .wp-project-count {
+  color: var(--ws-muted) !important;
+  font-family: var(--ws-mono) !important;
+}
+.ws-static .wp-project-nav-bottom {
+  border-top: 1px solid var(--ws-border) !important;
+}
+.ws-static .post-content h2,
+.ws-static .post-content h3 {
+  color: var(--ws-text) !important;
+  border-bottom-color: var(--ws-border) !important;
+}
+.ws-static .post-content h3::before {
+  content: none !important;
+}
+.ws-static .post-content em,
+.ws-static .post-content i {
+  color: var(--ws-muted) !important;
+}
+.ws-static .post-content pre,
+.ws-static .post-content code {
+  border-color: var(--ws-border) !important;
+}
+
+/* Post list: title on left, smaller muted date on right */
+.ws-static .ws-postlist li,
+.ws-static .ws-list li {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: baseline !important;
+  gap: 16px !important;
+}
+.ws-static .ws-postlist li time,
+.ws-static .ws-list li time,
+.ws-static .ws-date {
+  font-size: 12px !important;
+  color: var(--ws-muted) !important;
+  opacity: 0.78 !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+  text-align: right !important;
+}
+
+.ws-static .ws-post-list li {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: baseline !important;
+  gap: 16px !important;
+}
+.ws-static .ws-post-list time {
+  font-size: 12px !important;
+  color: var(--ws-muted) !important;
+  opacity: 0.78 !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+  text-align: right !important;
+  min-width: auto !important;
+}
+
+/* Tiny avatar-style cover thumbnail to the left of each post title */
+.ws-static .ws-post-list li {
+  align-items: center !important;
+}
+.ws-static .ws-post-link {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 11px !important;
+  min-width: 0 !important;
+}
+.ws-static .ws-thumb {
+  width: 28px !important;
+  height: 28px !important;
+  flex: 0 0 28px !important;
+  object-fit: cover !important;
+  border-radius: 3px !important;
+  border: 1px solid var(--ws-border) !important;
+  background: var(--ws-surface) !important;
+}
+.ws-static .ws-thumb-empty {
+  border-style: dashed !important;
+  opacity: 0.35 !important;
+}

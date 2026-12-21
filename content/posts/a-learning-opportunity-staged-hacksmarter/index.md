@@ -1,5 +1,5 @@
 ---
-title: "A learning opporunity - Staged (HackSmarter)"
+title: "Staged (HackSmarter) (Learning)"
 date: 2026-12-14T17:30:00-08:00
 draft: false
 tags: ["hacksmarter", "windows", "pivot", "sliver", "writeup"]

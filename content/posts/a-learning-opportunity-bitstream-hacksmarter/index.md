@@ -1,5 +1,5 @@
 ---
-title: "A learning opportunity - BitStream (Range) (HackSmarter)"
+title: "BitStream (Range) (HackSmarter) (Learning)"
 date: 2026-12-19T01:48:00-08:00
 draft: false
 tags: ["hacksmarter", "windows", "linux", "web", "bitstream", "writeup"]

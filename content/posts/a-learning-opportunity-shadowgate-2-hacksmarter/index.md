@@ -1,5 +1,5 @@
 ---
-title: "A learning opportunity - ShadowGate 2 (HackSmarter)"
+title: "ShadowGate 2 (HackSmarter) (Learning)"
 date: 2026-12-17T21:35:00-08:00
 draft: false
 tags: ["hacksmarter", "active-directory", "windows", "adcs", "writeup"]
