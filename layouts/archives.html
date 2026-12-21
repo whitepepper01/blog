@@ -1,0 +1,24 @@
+{{- define "main" }}
+<header class="page-header">
+  <h1>{{ .Title }}</h1>
+</header>
+
+{{- $pages := where site.RegularPages "Type" "in" site.Params.mainSections }}
+{{- range $pages.GroupByPublishDate "January 2006" }}
+{{- if ne .Key "January 0001" }}
+<section class="ws-archive-month-box">
+  <h2 class="ws-archive-month-title">{{ .Key }}</h2>
+  <ul class="ws-archive-list">
+    {{- range .Pages }}
+    {{- if eq .Kind "page" }}
+    <li>
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+      <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+    </li>
+    {{- end }}
+    {{- end }}
+  </ul>
+</section>
+{{- end }}
+{{- end }}
+{{- end }}
