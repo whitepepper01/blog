@@ -581,10 +581,15 @@ a:hover, .ws-bare-nav a:hover {
 }
 
 /* Cap tall post cover screenshots so prose starts cleanly above the fold (still click-to-enlarge full size) */
+.entry-cover {
+  align-items: flex-start !important;
+}
 .entry-cover img {
   max-height: 540px !important;
   width: auto !important;
+  height: auto !important;
   max-width: 100% !important;
+  object-fit: contain !important;
 }
 
 /* Minimal clickable hub homepage */
