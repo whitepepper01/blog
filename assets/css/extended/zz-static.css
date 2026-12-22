@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 /* Barebones retro charcoal theme — single source of truth */
 :root {
   --theme: #1e2024;
@@ -636,4 +637,98 @@ a:hover, .ws-bare-nav a:hover {
 .ws-hub-list a:hover .ws-hub-arrow {
   color: #ffffff;
   transform: translateX(3px);
+}
+
+/* Subtle framed page container on posts only + Notion-style Inter sans typography */
+html:has(body.ws-static .post-single),
+body.ws-static:has(.post-single) {
+  background: #14161a !important;
+}
+body.ws-static:has(.post-single) {
+  padding: 28px 0 36px !important;
+}
+body.ws-static:has(.post-single) .ws-bare-header,
+body.ws-static:has(.post-single) .ws-shell,
+body.ws-static:has(.post-single) .footer {
+  width: min(1040px, 94vw) !important;
+  max-width: min(1040px, 94vw) !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  background: #1e2024 !important;
+  border-left: 1px solid #2e333c !important;
+  border-right: 1px solid #2e333c !important;
+  box-sizing: border-box !important;
+}
+body.ws-static:has(.post-single) .ws-bare-header {
+  border-top: 1px solid #2e333c !important;
+  border-top-left-radius: 6px !important;
+  border-top-right-radius: 6px !important;
+  padding: 28px 40px 20px !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+body.ws-static:has(.post-single) .ws-shell {
+  padding: 32px 40px 36px !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+body.ws-static:has(.post-single) .ws-shell .main {
+  max-width: 100% !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+body.ws-static:has(.post-single) .footer {
+  border-bottom: 1px solid #2e333c !important;
+  border-bottom-left-radius: 6px !important;
+  border-bottom-right-radius: 6px !important;
+  padding: 18px 40px 24px !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+@media (max-width: 680px) {
+  body.ws-static:has(.post-single) { padding: 12px 0 20px !important; }
+  body.ws-static:has(.post-single) .ws-bare-header { padding: 20px 20px 16px !important; }
+  body.ws-static:has(.post-single) .ws-shell { padding: 22px 20px 26px !important; }
+  body.ws-static:has(.post-single) .footer { padding: 14px 20px 18px !important; }
+}
+
+/* Notion-style default sans font for effortless reading */
+.post-single,
+.post-single .post-title,
+.post-single .post-content,
+.post-single .post-content h1,
+.post-single .post-content h2,
+.post-single .post-content h3,
+.post-single .post-content h4,
+.post-single .post-content p,
+.post-single .post-content li,
+.post-single .post-content table {
+  font-family: "Inter", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, Arial, sans-serif !important;
+}
+.post-single .post-title {
+  font-size: 2rem !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em !important;
+  line-height: 1.25 !important;
+}
+.post-single .post-content {
+  font-size: 17.5px !important;
+  line-height: 1.72 !important;
+  color: #dcdfe6 !important;
+  -webkit-font-smoothing: antialiased;
+}
+.post-single .post-content h2 {
+  font-size: 1.38rem !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.015em !important;
+}
+.post-single .post-content h3 {
+  font-size: 1.15rem !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.01em !important;
+}
+.post-single .post-content code,
+.post-single .post-content pre {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
 }
